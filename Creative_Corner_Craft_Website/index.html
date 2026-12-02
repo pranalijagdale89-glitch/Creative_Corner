@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Creative Corner - सर्व प्रकारच्या DIY आणि handmade craft कल्पना">
+  <title>Creative Corner | Craft Ideas</title>
+  <style>
+    :root{
+      --pink:#e96b9b; --pink-dark:#cf477e; --pink-soft:#fff0f6;
+      --pink-pale:#fff8fb; --ink:#46333d; --muted:#866f7a; --white:#fff;
+      --shadow:0 12px 35px rgba(176,82,123,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:#fff}
+    a{text-decoration:none;color:inherit}
+    .topbar{background:var(--pink-dark);color:#fff;text-align:center;padding:9px 15px;font-size:13px;letter-spacing:.2px}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 3px 18px rgba(80,30,50,.06)}
+    .nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-size:23px;font-weight:800;color:var(--pink-dark);white-space:nowrap}
+    .logo span{color:var(--ink)}
+    .navlinks{display:flex;gap:25px;align-items:center;font-size:14px;font-weight:600;color:#6e5963}
+    .navlinks a:hover{color:var(--pink-dark)}
+    .navbtn,.primary{background:var(--pink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;border:0;cursor:pointer;display:inline-block;transition:.2s}
+    .navbtn:hover,.primary:hover{background:var(--pink-dark);transform:translateY(-2px)}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--pink-dark);cursor:pointer}
+    .hero{background:linear-gradient(110deg,#fff7fa 0%,#ffe7f0 55%,#fff 100%);overflow:hidden}
+    .hero-inner{max-width:1180px;margin:auto;min-height:510px;padding:70px 22px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:38px}
+    .eyebrow{display:inline-block;background:#fff;border:1px solid #ffd3e3;color:var(--pink-dark);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.1;margin:20px 0 16px;letter-spacing:-1.8px}
+    h1 em{font-style:normal;color:var(--pink-dark)}
+    .hero p{font-size:17px;line-height:1.8;color:var(--muted);max-width:520px;margin:0 0 27px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+    .secondary{border:1px solid #efb4cb;color:var(--pink-dark);padding:11px 19px;border-radius:999px;font-weight:700;background:#fff}
+    .hero-art{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center}
+    .hero-art img{width:min(100%,530px);height:370px;object-fit:cover;border-radius:32px;box-shadow:var(--shadow);border:9px solid #fff}
+    .float-note{position:absolute;left:-8px;bottom:24px;background:#fff;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow);font-weight:700;color:var(--pink-dark);transform:rotate(-4deg)}
+    .float-note small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+    section{max-width:1180px;margin:auto;padding:72px 22px}
+    .section-head{text-align:center;margin-bottom:34px}
+    .section-head .kicker{color:var(--pink-dark);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+    h2{font-size:clamp(27px,3vw,38px);margin:10px 0;color:var(--ink)}
+    .section-head p{color:var(--muted);margin:0;line-height:1.7}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .cat{border:1px solid #f6dce6;border-radius:20px;padding:12px;background:#fff;box-shadow:0 6px 22px rgba(176,82,123,.06);transition:.2s}
+    .cat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .cat img{width:100%;height:150px;object-fit:cover;border-radius:14px;display:block}
+    .cat h3{font-size:16px;margin:13px 5px 5px}
+    .cat p{font-size:13px;color:var(--muted);margin:0 5px 8px;line-height:1.5}
+    .featured{background:var(--pink-pale);max-width:none}
+    .featured-inner{max-width:1180px;margin:auto}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 7px 24px rgba(176,82,123,.08)}
+    .project img{width:100%;height:205px;object-fit:cover;display:block}
+    .project-body{padding:18px}
+    .tag{font-size:11px;color:var(--pink-dark);background:var(--pink-soft);padding:6px 10px;border-radius:99px;font-weight:700}
+    .project h3{font-size:18px;margin:13px 0 7px}
+    .project p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 13px}
+    .read{color:var(--pink-dark);font-weight:700;font-size:13px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .step{text-align:center;padding:25px 18px;border:1px solid #f5dce6;border-radius:20px}
+    .step-icon{width:55px;height:55px;margin:0 auto 13px;border-radius:18px;background:var(--pink-soft);display:grid;place-items:center;font-size:25px}
+    .step h3{margin:8px 0;font-size:17px}.step p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+    .cta{max-width:1136px;margin:0 auto 70px;padding:42px 25px;text-align:center;border-radius:28px;background:linear-gradient(110deg,#f9a8c5,#e96b9b);color:#fff}
+    .cta h2{color:#fff;margin-top:0}.cta p{opacity:.93;line-height:1.7}
+    .cta a{display:inline-block;background:#fff;color:var(--pink-dark);padding:12px 22px;border-radius:99px;font-weight:800;margin-top:8px}
+    footer{background:#fff5f9;border-top:1px solid #f8dce7;padding:28px 22px;text-align:center;color:var(--muted);font-size:13px}
+    .searchbox{max-width:420px;margin:22px auto 0;display:flex;background:#fff;border:1px solid #f1cbd9;border-radius:999px;padding:5px}
+    .searchbox input{border:0;outline:0;flex:1;padding:10px 14px;min-width:0;border-radius:999px;font-size:14px}
+    .searchbox button{border:0;background:var(--pink);color:#fff;border-radius:999px;padding:0 17px;font-weight:700;cursor:pointer}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:#fff;padding:20px 25px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.navbtn{display:none}.hero-inner{grid-template-columns:1fr;padding-top:50px}.hero-art{min-height:280px}.hero-art img{height:290px}.categories{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.topbar{font-size:11px}.nav{padding:14px 17px}.logo{font-size:20px}.hero-inner{padding:42px 18px}.hero p{font-size:15px}.hero-art img{height:240px}.float-note{left:0;bottom:8px}.categories,.cards,.steps{grid-template-columns:1fr 1fr}section{padding:54px 17px}.cat img{height:125px}.project img{height:145px}.project-body{padding:13px}.project h3{font-size:15px}.project p{font-size:12px}.steps{grid-template-columns:1fr}.cta{margin:0 15px 50px;padding:32px 18px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">✿ Create • Explore • Inspire — तुमच्या कल्पनांना द्या सुंदर आकार! ✿</div>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#">Creative <span>Corner</span> ✿</a>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#home">Home</a><a href="#categories">Craft Categories</a><a href="#ideas">Popular Ideas</a><a href="#how">How It Works</a><a href="#contact">Contact</a>
+      </div>
+      <a class="navbtn" href="#ideas">Explore Ideas →</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Your happy place to create</span>
+          <h1>Make something<br><em>beautiful</em> today.</h1>
+          <p>पेपर क्राफ्टपासून handmade jewellery पर्यंत — नवीन कल्पना शोधा, सोप्या पद्धती शिका आणि स्वतःच्या हातांनी काहीतरी खास तयार करा!</p>
+          <div class="hero-actions">
+            <a class="primary" href="#categories">Explore Crafts ✨</a>
+            <a class="secondary" href="#how">Start Creating</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/craft-categories-collage.png" alt="All eight craft categories in one collage">
+        </div>
+      </div>
+    </div>
+
+    <section id="categories">
+      <div class="section-head">
+        <div class="kicker">Find your inspiration</div>
+        <h2>Explore Craft Categories</h2>
+        <p>तुमच्या आवडीनुसार क्राफ्ट निवडा आणि नवीन काहीतरी बनवायला सुरुवात करा.</p>
+        <div class="searchbox"><input id="searchInput" type="search" placeholder="Search craft ideas..."><button id="searchBtn">Search</button></div>
+      </div>
+      <div class="categories" id="categoryGrid">
+        <article class="cat" id="cat-paper-craft" data-name="paper craft"><img src="assets/paper-craft.png" alt="Paper and art craft"><h3>Paper Craft</h3><p>पेपर फ्लॉवर्स, ओरिगामी आणि सजावट.</p></article>
+        <article class="cat" id="cat-handmade-jewellery" data-name="handmade jewellery"><img src="assets/handmade-jewellery.png" alt="Handmade jewellery"><h3>Handmade Jewellery</h3><p>मणी, बीड्स आणि सुंदर अ‍ॅक्सेसरीज.</p></article>
+        <article class="cat" id="cat-home-decor" data-name="home decor"><img src="assets/home-decor.png" alt="Home decor craft"><h3>Home Decor</h3><p>वॉल हँगिंग, शोपीस आणि रूम डेकोर.</p></article>
+        <article class="cat" id="cat-best-out-of-waste" data-name="best out of waste"><img src="assets/best-out-of-waste.png" alt="Creative recycled materials"><h3>Best Out of Waste</h3><p>जुन्या वस्तूंपासून उपयोगी कलाकृती.</p></article>
+        <article class="cat" id="cat-kids-craft" data-name="kids craft"><img src="assets/best-activity-craft.png" alt="Kids art and craft"><h3>Kids Craft</h3><p>मुलांसाठी सोपे आणि मजेदार प्रोजेक्ट्स.</p></article>
+        <article class="cat" id="cat-painting-drawing" data-name="painting drawing"><img src="assets/painting-drawing.png" alt="Painting and drawing"><h3>Painting & Drawing</h3><p>रंगकाम, स्केचिंग आणि DIY आर्ट.</p></article>
+        <article class="cat" id="cat-festival-decor" data-name="festival decoration"><img src="assets/festival-decor.png" alt="Decorative handmade craft"><h3>Festival Decor</h3><p>सणांसाठी तोरण, दिवे आणि सजावट.</p></article>
+        <article class="cat" id="cat-gifts-cards" data-name="gift card making"><img src="assets/gifts-cards.png" alt="Handmade gift card"><h3>Gifts & Cards</h3><p>हँडमेड ग्रीटिंग कार्ड्स आणि गिफ्ट्स.</p></article>
+      </div>
+    </section>
+
+    <div class="featured" id="ideas">
+      <div class="featured-inner">
+        <section style="padding-bottom:25px">
+          <div class="section-head"><div class="kicker">Made for curious minds</div><h2>Popular Craft Ideas</h2><p>सुरुवात करण्यासाठी काही सुंदर आणि सोप्या कल्पना.</p></div>
+          <div class="cards">
+            <article class="project"><img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=800&q=80" alt="Handmade paper flowers"><div class="project-body"><span class="tag">PAPER CRAFT</span><h3>Pretty Paper Flowers</h3><p>रंगीत कागद वापरून सुंदर फुले तयार करा आणि घर सजवा.</p><a class="read" href="#contact">Explore idea →</a></div></article>
+            <article class="project"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=800&q=80" alt="DIY home decoration"><div class="project-body"><span class="tag">HOME DECOR</span><h3>DIY Room Decor</h3><p>छोट्या क्रिएटिव्ह गोष्टींनी तुमच्या खोलीला नवा लुक द्या.</p><a class="read" href="#contact">Explore idea →</a></div></article>
+            <article class="project"><img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80" alt="Handmade gift wrapping"><div class="project-body"><span class="tag">GIFT MAKING</span><h3>Handmade Gift Ideas</h3><p>आपल्या जवळच्या व्यक्तींसाठी प्रेमाने खास भेट तयार करा.</p><a class="read" href="#contact">Explore idea →</a></div></article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="section-head"><div class="kicker">It's easy to begin</div><h2>Create in 3 Simple Steps</h2><p>तुमची क्राफ्ट जर्नी आजच सुरू करा.</p></div>
+      <div class="steps">
+        <div class="step"><div class="step-icon">🔎</div><h3>1. Choose an Idea</h3><p>तुम्हाला आवडणारी craft category किंवा प्रोजेक्ट निवडा.</p></div>
+        <div class="step"><div class="step-icon">✂️</div><h3>2. Gather Materials</h3><p>लागणारे साहित्य गोळा करा आणि स्टेप्स फॉलो करा.</p></div>
+        <div class="step"><div class="step-icon">💗</div><h3>3. Make & Share</h3><p>तुमची सुंदर कलाकृती तयार करा आणि इतरांना दाखवा.</p></div>
+      </div>
+    </section>
+
+    <div class="cta" id="contact">
+      <h2>Let your creativity bloom! 🌸</h2>
+      <p>प्रत्येक मोठ्या कलाकृतीची सुरुवात एका छोट्या कल्पनेपासून होते.<br>आजच काहीतरी सुंदर बनवा!</p>
+      <a href="mailto:hello@creativecorner.example">Get in Touch</a>
+    </div>
+  </main>
+  <footer>© 2026 Creative Corner · Made with ♡ for creative people</footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navlinks=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+    function searchCraft(){
+      const q=document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.cat').forEach(card=>{
+        card.style.display=(!q || card.dataset.name.includes(q) || card.innerText.toLowerCase().includes(q))?'block':'none';
+      });
+    }
+    document.getElementById('searchBtn').addEventListener('click',searchCraft);
+    document.getElementById('searchInput').addEventListener('input',searchCraft);
+  </script>
+</body>
+</html>
